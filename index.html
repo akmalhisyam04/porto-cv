@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hisyam Akmal Maulana | Laravel Developer</title>
+<meta name="claude:search" content="Portofolio Hisyam Akmal Maulana, programmer PHP dan Laravel. Berisi pengalaman, skill, pendidikan, proyek, dan kontak, bergaya Magic Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060b;
+  --surface:rgba(255,255,255,.035);
+  --surface-hover:rgba(255,255,255,.065);
+  --border:rgba(255,255,255,.09);
+  --border-hover:rgba(167,139,250,.45);
+  --ink:#f8fafc;
+  --mute:#94a3b8;
+  --subtle:#64748b;
+  --accent:#8b5cf6;
+  --accent-2:#38bdf8;
+  --accent-3:#10b981;
+  --glow:rgba(139,92,246,.22);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg);color-scheme:dark}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.65 'Inter',system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Ambient Magic Mesh Background */
+.magic-bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 15% 10%, rgba(139,92,246,.18), transparent 65%),
+    radial-gradient(50% 40% at 85% 20%, rgba(56,189,248,.13), transparent 65%),
+    radial-gradient(55% 45% at 50% 90%, rgba(16,185,129,.10), transparent 65%),
+    var(--bg);
+}
+.magic-grid{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+/* Floating Pill Navbar */
+.nav-wrap{
+  position:sticky;
+  top:16px;
+  z-index:50;
+  display:flex;
+  justify-content:center;
+  padding:0 16px;
+  pointer-events:none;
+}
+nav{
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:6px 8px;
+  border-radius:999px;
+  background:rgba(12,12,20,.68);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 40px -10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);
+}
+nav::-webkit-scrollbar{display:none}
+.nav-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px 6px 10px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.88rem;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  border-right:1px solid rgba(255,255,255,.1);
+  margin-right:4px;
+}
+.nav-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent-3);
+  box-shadow:0 0 12px var(--accent-3);
+  animation:pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.nav-link{
+  color:var(--mute);
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:500;
+  padding:6px 14px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:color .2s, background .2s, box-shadow .2s;
+}
+.nav-link:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-link.on{
+  color:#fff;
+  background:linear-gradient(135deg, rgba(139,92,246,.35), rgba(56,189,248,.22));
+  border:1px solid rgba(167,139,250,.35);
+  box-shadow:0 0 20px -4px rgba(139,92,246,.45);
+}
+
+/* Sections */
+main{position:relative;z-index:1}
+section{
+  position:relative;
+  padding:96px max(24px, calc(50% - 540px));
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#c4b5fd;
+  background:rgba(139,92,246,.12);
+  border:1px solid rgba(139,92,246,.28);
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(2.6rem, 6.8vw, 4.6rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.04em;
+  margin:0 0 16px;
+  background:linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+h2{
+  font-size:clamp(1.9rem, 4vw, 2.75rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+  margin:0 0 12px;
+  line-height:1.15;
+}
+.sec-sub{color:var(--mute);max-width:60ch;margin:0 0 40px;font-size:1.02rem}
+h3{margin:0 0 8px;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+p{margin:0;color:var(--mute)}
+small,.code{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#c4b5fd}
+
+/* Hero */
+#beranda{
+  min-height:calc(100vh - 80px);
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:48px;
+  align-items:center;
+  padding-top:64px;
+}
+@media(max-width:860px){#beranda{grid-template-columns:1fr;text-align:center;padding-top:40px}.hero-actions{justify-content:center}.eyebrow{margin-left:auto;margin-right:auto}}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.28;z-index:-1}
+.role-text{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:500;color:#cbd5e1;margin-bottom:20px}
+.code-pill{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.82rem;
+  color:#7dd3fc;
+  background:rgba(56,189,248,.08);
+  border:1px solid rgba(56,189,248,.22);
+  padding:6px 14px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Buttons */
+button,.btn{
+  font:500 .9rem 'Inter',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:999px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  transition:transform .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+button:hover,.btn:hover{
+  transform:translateY(-2px);
+  background:var(--surface-hover);
+  border-color:rgba(255,255,255,.22);
+}
+.btn-primary{
+  background:linear-gradient(135deg, #8b5cf6, #6366f1);
+  border-color:rgba(196,181,253,.4);
+  color:#fff;
+  box-shadow:0 8px 28px -6px rgba(139,92,246,.55);
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg, #9d72ff, #7275f5);
+  box-shadow:0 12px 34px -6px rgba(139,92,246,.7);
+}
+.btn-sm{padding:6px 14px;font-size:.8rem}
+
+/* Hero Art */
+.hero-card{
+  position:relative;
+  border-radius:28px;
+  padding:28px;
+  background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hero-art{width:100%;max-width:340px;margin:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.eye{animation:blink 4s infinite;transform-origin:160px 112px}@keyframes blink{46%,50%{transform:scaleY(.1)}}
+.hand{animation:tap .35s ease-in-out infinite alternate}.hand+.hand{animation-delay:.17s}@keyframes tap{to{transform:translateY(4px)}}
+.float{animation:bob 3.2s ease-in-out infinite}
+
+/* Bento Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  backdrop-filter:blur(12px);
+  overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), border-color .28s, background .28s, box-shadow .28s;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%), rgba(139,92,246,.14), transparent 55%);
+  opacity:0;
+  transition:opacity .35s;
+  pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border-hover);
+  background:var(--surface-hover);
+  box-shadow:0 20px 50px -20px rgba(139,92,246,.28);
+}
+.card:hover::before{opacity:1}
+
+/* About Box */
+.about-box{
+  max-width:860px;
+  font-size:1.12rem;
+  line-height:1.8;
+  color:#cbd5e1;
+  padding:32px;
+  border-radius:24px;
+  background:linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+}
+
+/* Timeline */
+.timeline{position:relative;display:grid;gap:18px;padding-left:32px}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:9px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+  opacity:.6;
+}
+.timeline .card{position:relative}
+.timeline .card::after{
+  content:'';
+  position:absolute;
+  left:-29px;
+  top:28px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 0 14px var(--accent);
+}
+.timeline .card:nth-child(3n+2)::after{background:var(--accent-2);box-shadow:0 0 14px var(--accent-2)}
+.timeline .card:nth-child(3n)::after{background:var(--accent-3);box-shadow:0 0 14px var(--accent-3)}
+
+/* Skill Animated Icons */
+.skill-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.skill-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  background:rgba(139,92,246,.14);
+  border:1px solid rgba(167,139,250,.28);
+  color:#c4b5fd;
+}
+.skill-icon svg{width:22px;height:22px}
+.anim-pulse{animation:sk-pulse 2.6s ease-in-out infinite}
+.anim-spin{animation:sk-spin 9s linear infinite}
+.anim-bob{animation:sk-bob 2.8s ease-in-out infinite}
+.anim-sway{animation:sk-sway 3.2s ease-in-out infinite}
+.anim-spark{animation:sk-spark 2.4s ease-in-out infinite}
+@keyframes sk-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+@keyframes sk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sk-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes sk-spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(10deg)}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:.8rem;
+  font-weight:500;
+  color:#e2e8f0;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  padding:4px 12px;
+  border-radius:999px;
+}
+
+/* Projects */
+.shot{
+  aspect-ratio:16/10;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(56,189,248,.08));
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:18px;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .shot img{transform:scale(1.04)}
+.shot-label{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#c4b5fd;letter-spacing:.03em}
+.proj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+
+/* Modal Preview */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(4,4,10,.82);
+  backdrop-filter:blur(12px);
+  display:grid;place-items:center;
+  padding:20px;
+}
+.modal-box{
+  width:min(760px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:24px;
+  background:#0e0e18;
+  border:1px solid rgba(255,255,255,.14);
+  padding:28px;
+  box-shadow:0 30px 90px rgba(0,0,0,.85);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.modal-shot{
+  aspect-ratio:16/9;
+  border-radius:16px;
+  background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(56,189,248,.12));
+  border:1px solid rgba(255,255,255,.09);
+  display:grid;place-items:center;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.modal-shot img{width:100%;height:100%;object-fit:cover}
+
+/* Contact Cards with Animated Icons */
+#kontak{text-align:center}
+#kontak .sec-sub{margin-left:auto;margin-right:auto}
+.contact-card{
+  text-decoration:none;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  padding:28px 20px;
+}
+.contact-icon{
+  width:52px;height:52px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(56,189,248,.14));
+  border:1px solid rgba(167,139,250,.32);
+  color:#e9d5ff;
+  margin-bottom:4px;
+  transition:transform .3s, box-shadow .3s;
+}
+.contact-card:hover .contact-icon{
+  transform:scale(1.12) rotate(-6deg);
+  box-shadow:0 0 28px -4px rgba(139,92,246,.65);
+}
+.contact-icon svg{width:24px;height:24px}
+.contact-val{font-size:.9rem;color:var(--mute);overflow-wrap:anywhere}
+.copy-btn{margin-top:6px;padding:4px 12px;font-size:.76rem}
+
+/* Reveal Animation */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:32px 24px 64px;
+  color:var(--subtle);
+  font-size:.86rem;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+/* Edit Toolbar */
+#edit-btn{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  background:linear-gradient(135deg, #8b5cf6, #6366f1);
+  color:#fff;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 10px 30px rgba(139,92,246,.45);
+}
+#status{
+  position:fixed;left:20px;bottom:20px;z-index:60;
+  background:#11111c;color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:12px;padding:8px 14px;font-size:.84rem;
+}
+#status:empty,[hidden]{display:none!important}
+.editing [contenteditable]{outline:1px dashed rgba(167,139,250,.65);border-radius:6px;padding:2px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+input[type=url]{width:100%;margin-top:10px;padding:8px 12px;border-radius:10px;background:#0b0b14;color:#fff;border:1px solid var(--border);font:inherit;font-size:.85rem}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="magic-bg" aria-hidden="true"></div>
+<div class="magic-grid" aria-hidden="true"></div>
+
+<div class="nav-wrap"><nav id="nav"></nav></div>
+<main id="app"></main>
+<footer>© <span id="yr"></span> Hisyam Akmal Maulana — Crafted with Magic Portfolio aesthetic.</footer>
+<div id="modal-root"></div>
+<div id="status" role="status"></div>
+<button id="edit-btn">Edit Konten</button>
+
+<script>
+const DEFAULT_DATA = {
+  name: "Hisyam Akmal Maulana",
+  role: "Junior Web Developer · Programmer PHP & Laravel",
+  about: "Mahasiswa Sistem Informasi Universitas Muria Kudus. Saya membangun aplikasi web dengan PHP, dengan Laravel sebagai andalan utama proyek, serta MySQL/MariaDB.",
+  email: "akmallana56@gmail.com",
+  phone: "08886570825",
+  linkedin: "https://linkedin.com/in/hisyam-akmal-maulana",
+  github: "https://github.com/akmalhisyam04",
+  skills: [
+    {g: "Framework & bahasa utama", l: "Laravel, PHP"},
+    {g: "Web development", l: "CodeIgniter 4, HTML5, CSS3, JavaScript, Bootstrap, RESTful API"},
+    {g: "Database", l: "MySQL, MariaDB, Microsoft SQL Server, SQL, Database Design, CRUD"},
+    {g: "Tools", l: "Git, GitHub, VS Code, XAMPP, Composer, Postman"},
+    {g: "UI & pendukung", l: "Responsive Web Design, UI Implementation, Canva, AI-Assisted Development, Microsoft Office"},
+    {g: "Soft skills", l: "Problem Solving, Kerja Tim, Komunikasi Teknis, Manajemen Waktu, Berpikir Analitis, Adaptif, Teliti, Terus Belajar"}
+  ],
+  exp: [
+    {w: "Nov 2025 – Jan 2026 · PT. Humanika Mitra Solusi", t: "Junior Web Developer / Production Team Intern", d: "Magang 3 bulan di tim produksi."},
+    {w: "Web development", t: "Aplikasi web responsif", d: "Mengembangkan dan merawat aplikasi web untuk kebutuhan klien dan proses bisnis."},
+    {w: "Pengembangan fitur", t: "Fitur dengan PHP", d: "Mengembangkan dan menyempurnakan fitur dengan PHP dan teknologi web modern."},
+    {w: "Antarmuka", t: "Implementasi UI", d: "Membuat UI yang mudah dipakai, dengan alur yang jelas dan responsif."},
+    {w: "Database", t: "Database dan CRUD", d: "Mengelola database relasional MySQL/MariaDB, query, struktur data, dan CRUD."},
+    {w: "Kualitas", t: "Debugging dan testing", d: "Menelusuri dan memperbaiki masalah teknis agar aplikasi stabil."},
+    {w: "Kolaborasi", t: "Kerja tim", d: "Bekerja bersama tim lintas fungsi sesuai tenggat proyek."}
+  ],
+  edu: [
+    {w: "2023 – sekarang", t: "S1 Sistem Informasi (S.Kom.), Universitas Muria Kudus", d: "Fakultas Teknik. Mata kuliah relevan: Web Development, Database Management Systems, Software Engineering, Analisis & Perancangan Sistem Informasi, Logika Pemrograman, Arsitektur Database Relasional."}
+  ],
+  projects: [
+    {t: "Slot proyek 2", d: "Ganti dengan proyek Anda yang lain.", i: "", u: ""},
+    {t: "Slot proyek 3", d: "Ganti dengan proyek Anda yang lain.", i: "", u: ""},
+    {t: "Proyek Laravel", d: "Isi nama, fitur, dan peran Anda di proyek ini.", i: "", u: ""}
+  ],
+  certs: [
+    {t: "Nama Sertifikat", d: "Penerbit, tahun", i: "", pdf: false}
+  ]
+};
+
+const SKILL_ICONS = [
+  ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'],
+  ['anim-bob', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'],
+  ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>'],
+  ['anim-spin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'],
+  ['anim-sway', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>'],
+  ['anim-spark', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2-6.3-4.5-6.3 4.5 2.3-7.2-6-4.4h7.6z"/></svg>']
+];
+
+const CONTACT_ICONS = {
+  email: ['anim-bob', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg>'],
+  phone: ['anim-sway', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>'],
+  linkedin: ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>'],
+  github: ['anim-spark', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>']
+};
+
+const STORAGE_KEY = 'hisyam_magic_portfolio_v1';
+let D = (() => {
+  try { return {...DEFAULT_DATA, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
+  catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+})();
+let editing = false, typer;
+const $ = id => document.getElementById(id);
+const app = $('app');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('yr').textContent = new Date().getFullYear();
+
+function say(msg) {
+  const el = $('status');
+  el.textContent = msg;
+  clearTimeout(say._t);
+  say._t = setTimeout(() => { el.textContent = ''; }, 2400);
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(D)); say('Perubahan tersimpan'); }
+  catch { say('Gagal menyimpan'); }
+}
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  if (props) Object.assign(el, props);
+  el.append(...children.filter(Boolean));
+  return el;
+}
+function text(tag, obj, key, cls) {
+  const el = h(tag, {textContent: obj[key], className: cls || ''});
+  if (editing) {
+    el.contentEditable = 'true';
+    el.onblur = () => {
+      const v = el.textContent.trim();
+      if (v !== obj[key]) { obj[key] = v; save(); }
+    };
+  }
+  return el;
+}
+const tools = (...items) => editing ? h('div', {className: 'tools'}, ...items) : null;
+const act = (label, fn) => h('button', {className: 'btn-sm', textContent: label, onclick: () => { fn(); save(); render(); }});
+
+function openModal(p) {
+  const root = $('modal-root');
+  const close = () => { root.innerHTML = ''; };
+  const img = p.i ? h('img', {src: p.i, alt: p.t}) : h('span', {className: 'shot-label', textContent: '<preview_proyek />'});
+  const box = h('div', {className: 'modal-box'},
+    h('div', {className: 'modal-head'},
+      h('h3', {textContent: p.t}),
+      h('button', {className: 'btn-sm', textContent: 'Tutup', onclick: close})
+    ),
+    h('div', {className: 'modal-shot'}, img),
+    h('p', {textContent: p.d, style: 'margin-bottom:20px;line-height:1.7'}),
+    p.u ? h('a', {className: 'btn btn-primary', href: p.u, target: '_blank', rel: 'noopener', textContent: 'Kunjungi Tautan Proyek'}) : null
+  );
+  const backdrop = h('div', {className: 'modal-backdrop', onclick: e => { if (e.target === backdrop) close(); }}, box);
+  root.replaceChildren(backdrop);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') $('modal-root').innerHTML = ''; });
+
+const coderSVG = `<svg class="hero-art" viewBox="0 0 320 300" role="img" aria-label="Ilustrasi programmer">
+<circle cx="160" cy="150" r="126" fill="rgba(139,92,246,0.12)" stroke="rgba(167,139,250,0.22)" stroke-width="1"/>
+<g class="bob">
+  <path d="M95 240q0-80 65-80t65 80" fill="#6366f1"/>
+  <circle cx="160" cy="112" r="50" fill="#f1c29b"/>
+  <path d="M108 112q-6-62 52-62t52 62q-14-34-40-30-30 18-64 30" fill="#1e1b2e"/>
+  <g class="eye" fill="#0f172a"><circle cx="142" cy="112" r="5"/><circle cx="178" cy="112" r="5"/></g>
+  <path d="M147 134q13 11 26 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M106 116V98a54 54 0 01108 0v18" fill="none" stroke="#38bdf8" stroke-width="7"/>
+  <rect x="98" y="102" width="16" height="30" rx="8" fill="#38bdf8"/>
+  <rect x="206" y="102" width="16" height="30" rx="8" fill="#38bdf8"/>
+</g>
+<circle class="hand" cx="105" cy="233" r="12" fill="#f1c29b"/>
+<circle class="hand" cx="215" cy="233" r="12" fill="#f1c29b"/>
+<path d="M112 188h96l-6 52h-84z" fill="#1e1b4b" stroke="rgba(167,139,250,0.4)" stroke-width="2"/>
+<circle cx="160" cy="214" r="8" fill="#10b981"/>
+<rect x="70" y="240" width="180" height="10" rx="5" fill="#475569"/>
+<g font-family="JetBrains Mono,monospace" font-size="20" font-weight="600">
+  <text class="float" x="22" y="88" fill="#a78bfa">&lt;?php</text>
+  <text class="float" x="246" y="72" fill="#38bdf8" style="animation-delay:-1s">{ }</text>
+  <text class="float" x="252" y="182" fill="#34d399" style="animation-delay:-2s">=&gt;</text>
+</g></svg>`;
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .12});
+const rv = el => { if (!editing) { el.classList.add('rv'); io.observe(el); } return el; };
+
+function attachGlow(el) {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  return el;
+}
+
+function render() {
+  document.body.classList.toggle('editing', editing);
+  io.disconnect();
+  clearInterval(typer);
+
+  const cv = h('canvas', {id: 'bg', ariaHidden: 'true'});
+  const cmd = h('div', {className: 'code-pill'});
+  const s = `php artisan hello --name="${D.name}"`;
+  let n = 0;
+  if (still || editing) cmd.textContent = s;
+  else typer = setInterval(() => { cmd.textContent = s.slice(0, ++n); if (n >= s.length) clearInterval(typer); }, 45);
+
+  const hero = h('section', {id: 'beranda'},
+    cv,
+    h('div', {},
+      h('span', {className: 'eyebrow', textContent: 'Available for collaboration'}),
+      h('br'),
+      cmd,
+      text('h1', D, 'name'),
+      text('p', D, 'role', 'role-text'),
+      h('div', {className: 'hero-actions'},
+        h('a', {className: 'btn btn-primary', href: '#proyek', textContent: 'Lihat Proyek'}),
+        h('a', {className: 'btn', href: '#kontak', textContent: 'Mari Bekerja Sama'})
+      )
+    ),
+    h('div', {className: 'hero-card', innerHTML: coderSVG})
+  );
+
+  const aboutSec = h('section', {id: 'tentang'},
+    h('span', {className: 'eyebrow', textContent: 'About'}),
+    h('h2', {textContent: 'Tentang saya'}),
+    rv(h('div', {className: 'about-box'}, text('p', D, 'about')))
+  );
+
+  const expSec = h('section', {id: 'pengalaman'},
+    h('span', {className: 'eyebrow', textContent: 'Experience'}),
+    h('h2', {textContent: 'Pengalaman'}),
+    h('p', {className: 'sec-sub', textContent: 'Rekam jejak pengembangan web, implementasi fitur, dan kolaborasi tim.'}),
+    h('div', {className: 'timeline'}, ...D.exp.map((x, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        text('small', x, 'w'),
+        text('h3', x, 't'),
+        text('p', x, 'd'),
+        tools(act('Hapus', () => D.exp.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah pengalaman', () => D.exp.push({w: 'Tahun', t: 'Judul', d: 'Deskripsi.'})))
+  );
+
+  const skillSec = h('section', {id: 'skill'},
+    h('span', {className: 'eyebrow', textContent: 'Tech Stack'}),
+    h('h2', {textContent: 'Skill'}),
+    h('p', {className: 'sec-sub', textContent: 'Teknologi dan alat yang saya gunakan sehari-hari.'}),
+    h('div', {className: 'grid'}, ...D.skills.map((x, i) => {
+      const [anim, svg] = SKILL_ICONS[i % SKILL_ICONS.length];
+      return rv(attachGlow(h('div', {className: 'card'},
+        h('div', {className: 'skill-head'},
+          h('div', {className: 'skill-icon ' + anim, innerHTML: svg}),
+          text('h3', x, 'g')
+        ),
+        editing ? text('p', x, 'l') : h('div', {className: 'chips'}, ...x.l.split(',').map(v => h('span', {className: 'chip', textContent: v.trim()}))),
+        tools(act('Hapus', () => D.skills.splice(i, 1)))
+      )));
+    })),
+    tools(act('+ Tambah grup', () => D.skills.push({g: 'Grup baru', l: 'Skill 1, Skill 2'})))
+  );
+
+  const eduSec = h('section', {id: 'pendidikan'},
+    h('span', {className: 'eyebrow', textContent: 'Education'}),
+    h('h2', {textContent: 'Pendidikan'}),
+    h('div', {className: 'timeline'}, ...D.edu.map((x, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        text('small', x, 'w'),
+        text('h3', x, 't'),
+        text('p', x, 'd'),
+        tools(act('Hapus', () => D.edu.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah pendidikan', () => D.edu.push({w: 'Tahun', t: 'Institusi', d: 'Keterangan.'})))
+  );
+
+  const projSec = h('section', {id: 'proyek'},
+    h('span', {className: 'eyebrow', textContent: 'Selected Work'}),
+    h('h2', {textContent: 'Proyek'}),
+    h('p', {className: 'sec-sub', textContent: 'Klik kartu atau tombol Lihat Full untuk melihat pratinjau penuh proyek.'}),
+    h('div', {className: 'grid'}, ...D.projects.map((p, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        h('div', {className: 'shot', onclick: () => openModal(p)},
+          p.i ? h('img', {src: p.i, alt: p.t}) : h('span', {className: 'shot-label', textContent: '<screenshot />'})
+        ),
+        text('h3', p, 't'),
+        text('p', p, 'd'),
+        h('div', {className: 'proj-actions'},
+          h('button', {className: 'btn btn-primary btn-sm', textContent: 'Lihat Full', onclick: () => openModal(p)}),
+          p.u && !editing ? h('a', {className: 'btn btn-sm', href: p.u, target: '_blank', rel: 'noopener', textContent: 'Buka Link'}) : null
+        ),
+        editing ? h('input', {type: 'url', placeholder: 'https://link-proyek', value: p.u, onchange: e => { p.u = e.target.value.trim(); save(); }}) : null,
+        tools(act('Hapus', () => D.projects.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah proyek', () => D.projects.push({t: 'Proyek baru', d: 'Deskripsi proyek.', i: '', u: ''})))
+  );
+
+  const contactItems = [
+    ['email', 'Email', 'mailto:', true],
+    ['phone', 'Telepon', 'tel:', true],
+    ['linkedin', 'LinkedIn', '', false],
+    ['github', 'GitHub', '', false]
+  ];
+  const contactSec = h('section', {id: 'kontak'},
+    h('span', {className: 'eyebrow', textContent: 'Contact'}),
+    h('h2', {textContent: 'Mari bekerja sama'}),
+    h('p', {className: 'sec-sub', textContent: 'Terbuka untuk peluang kerja, kolaborasi, dan pengembangan proyek Laravel.'}),
+    h('div', {className: 'grid'}, ...contactItems.map(([key, label, prefix, copyable]) => {
+      const [anim, svg] = CONTACT_ICONS[key];
+      const href = prefix + D[key];
+      const card = attachGlow(h('div', {className: 'card contact-card'},
+        h('div', {className: 'contact-icon ' + anim, innerHTML: svg}),
+        h('h3', {textContent: label}),
+        editing ? text('p', D, key, 'contact-val') : h('a', {className: 'contact-val', href, target: '_blank', rel: 'noopener', textContent: D[key], style: 'text-decoration:none'}),
+        copyable && !editing ? h('button', {className: 'copy-btn btn-sm', textContent: 'Salin', onclick: () => { navigator.clipboard?.writeText(D[key]); say(label + ' disalin!'); }}) : null
+      ));
+      return rv(card);
+    }))
+  );
+
+  const sections = [hero, aboutSec, expSec, skillSec, eduSec, projSec, contactSec];
+  app.replaceChildren(...sections);
+
+  const navItems = [
+    ['beranda', 'Beranda'],
+    ['tentang', 'Tentang'],
+    ['pengalaman', 'Pengalaman'],
+    ['skill', 'Skill'],
+    ['pendidikan', 'Pendidikan'],
+    ['proyek', 'Proyek'],
+    ['kontak', 'Kontak']
+  ];
+  $('nav').replaceChildren(
+    h('a', {className: 'nav-brand', href: '#beranda'}, h('span', {className: 'nav-dot'}), 'Hisyam'),
+    ...navItems.map(([id, label]) => h('a', {className: 'nav-link', href: '#' + id, textContent: label}))
+  );
+  onScroll();
+  $('edit-btn').textContent = editing ? 'Selesai Edit' : 'Edit Konten';
+}
+
+function onScroll() {
+  const links = document.querySelectorAll('.nav-link');
+  let cur = 'beranda';
+  for (const s of app.children) {
+    if (s.getBoundingClientRect().top <= innerHeight * 0.38) cur = s.id;
+  }
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + cur));
+}
+addEventListener('scroll', onScroll, {passive: true});
+$('edit-btn').onclick = () => { editing = !editing; render(); };
+
+render();
+
+function draw(t) {
+  const c = $('bg');
+  if (c) {
+    const g = c.getContext('2d');
+    const W = c.width = c.clientWidth;
+    const H = c.height = c.clientHeight;
+    g.clearRect(0, 0, W, H);
+    const cols = ['#8b5cf6', '#38bdf8', '#10b981'];
+    for (let i = 0; i < 6; i++) {
+      const a = t / 3200 + i, b = t / 4100 + i * 2, z = 1 + (i % 3) * .45;
+      const x = ((i * .31 + .1) % .9) * W, y = ((i * .47 + .15) % .85) * H, p = [];
+      for (let v = 0; v < 8; v++) {
+        let X = v & 1 ? 1 : -1, Y = v & 2 ? 1 : -1, Z = v & 4 ? 1 : -1;
+        let u = X * Math.cos(a) - Z * Math.sin(a), w = X * Math.sin(a) + Z * Math.cos(a);
+        let q = Y * Math.cos(b) - w * Math.sin(b), r = Y * Math.sin(b) + w * Math.cos(b);
+        let k = 28 / z * 4 / (4 + r);
+        p.push([x + u * k, y + q * k]);
+      }
+      g.strokeStyle = cols[i % 3];
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let v = 0; v < 8; v++) for (const d of [1, 2, 4]) if (!(v & d)) { g.moveTo(...p[v]); g.lineTo(...p[v | d]); }
+      g.stroke();
+    }
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
