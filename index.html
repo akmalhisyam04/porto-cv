@@ -1,1276 +1,819 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Hisyam Akmal Maulana | Laravel Developer</title>
-  <meta name="claude:search" content="Portofolio Hisyam Akmal Maulana, programmer PHP dan Laravel. Berisi pengalaman, skill, pendidikan, proyek, dan kontak, dengan karakter kartun beranimasi dan latar 3D.">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f6f4ff;
-      --alt: #ebe7fb;
-      --card: #fff;
-      --ink: #191433;
-      --mute: #585277;
-      --line: #d5cff0;
-      --r: #d9362b;
-      --y: #b46b00;
-      --m: #08705c;
-      --shadow: 0 8px 24px -10px rgba(25, 20, 51, .14);
-      --shadow-h: 0 16px 34px -12px rgba(25, 20, 51, .22);
-      box-sizing: border-box;
-      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme=light]) {
-        --bg: #17132b;
-        --alt: #1f1a39;
-        --card: #29234a;
-        --ink: #f5f2ff;
-        --mute: #b7b0dc;
-        --line: #40376b;
-        --r: #ff6a5f;
-        --y: #ffc145;
-        --m: #4fe0c0;
-        --shadow: 0 10px 26px -12px rgba(0, 0, 0, .55);
-        --shadow-h: 0 18px 38px -12px rgba(0, 0, 0, .7);
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme=dark] {
-      --bg: #17132b;
-      --alt: #1f1a39;
-      --card: #29234a;
-      --ink: #f5f2ff;
-      --mute: #b7b0dc;
-      --line: #40376b;
-      --r: #ff6a5f;
-      --y: #ffc145;
-      --m: #4fe0c0;
-      --shadow: 0 10px 26px -12px rgba(0, 0, 0, .55);
-      --shadow-h: 0 18px 38px -12px rgba(0, 0, 0, .7);
-      color-scheme: dark;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hisyam Akmal Maulana | Laravel Developer</title>
+<meta name="claude:search" content="Portofolio Hisyam Akmal Maulana, programmer PHP dan Laravel. Berisi pengalaman, skill, pendidikan, proyek, dan kontak, bergaya Magic Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060b;
+  --surface:rgba(255,255,255,.035);
+  --surface-hover:rgba(255,255,255,.065);
+  --border:rgba(255,255,255,.09);
+  --border-hover:rgba(167,139,250,.45);
+  --ink:#f8fafc;
+  --mute:#94a3b8;
+  --subtle:#64748b;
+  --accent:#8b5cf6;
+  --accent-2:#38bdf8;
+  --accent-3:#10b981;
+  --glow:rgba(139,92,246,.22);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg);color-scheme:dark}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.65 'Inter',system-ui,-apple-system,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
 
-    * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
-    }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 500 16px/1.6 'Bricolage Grotesque', system-ui, sans-serif;
-      overflow-x: hidden;
-      transition: background-color .25s ease, color .25s ease;
-    }
+/* Ambient Magic Mesh Background */
+.magic-bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 15% 10%, rgba(139,92,246,.18), transparent 65%),
+    radial-gradient(50% 40% at 85% 20%, rgba(56,189,248,.13), transparent 65%),
+    radial-gradient(55% 45% at 50% 90%, rgba(16,185,129,.10), transparent 65%),
+    var(--bg);
+}
+.magic-grid{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
 
-    /* 1. Navbar modern (glassmorphism) */
-    nav {
-      position: sticky;
-      top: env(safe-area-inset-top, 0);
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px max(16px, calc(50% - 520px));
-      background: rgba(246, 244, 255, .78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 4px 20px -12px rgba(25, 20, 51, .18);
-      transition: background-color .25s ease, border-color .25s ease;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme=light]) nav {
-        background: rgba(23, 19, 43, .78);
-        box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .55);
-      }
-    }
-    :root[data-theme=dark] nav {
-      background: rgba(23, 19, 43, .78);
-      box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .55);
-    }
-    .nav-brand {
-      font-weight: 800;
-      font-size: .95rem;
-      color: var(--ink);
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 8px;
-      border-radius: 10px;
-      transition: transform .2s ease;
-    }
-    .nav-brand:hover { transform: translateY(-1px); }
-    .nav-brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--r), var(--y), var(--m));
-      display: inline-block;
-      box-shadow: 0 0 0 3px rgba(217, 54, 43, .15);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 2px;
-    }
-    .nav-links::-webkit-scrollbar { display: none; }
-    nav a.nav-link {
-      color: var(--mute);
-      text-decoration: none;
-      padding: 5px 13px;
-      border-radius: 99px;
-      font-size: .9rem;
-      white-space: nowrap;
-      transition: background-color .25s cubic-bezier(.22, 1, .36, 1), color .25s ease, transform .2s ease, box-shadow .25s ease;
-    }
-    nav a.nav-link:hover {
-      color: var(--ink);
-      background: rgba(128, 120, 168, .12);
-      transform: translateY(-1px);
-    }
-    nav a.nav-link.on {
-      background: var(--ink);
-      color: var(--bg);
-      box-shadow: 0 4px 12px -4px rgba(25, 20, 51, .35);
-    }
-    #theme-btn {
-      flex: 0 0 auto;
-      padding: 5px 13px;
-      font-size: .85rem;
-      white-space: nowrap;
-      border-radius: 99px;
-    }
-    @media (max-width: 720px) {
-      nav {
-        flex-wrap: wrap;
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-        padding-top: 6px;
-        border-top: 1px solid var(--line);
-      }
-      #theme-btn { margin-left: auto; }
-    }
+/* Floating Pill Navbar */
+.nav-wrap{
+  position:sticky;
+  top:16px;
+  z-index:50;
+  display:flex;
+  justify-content:center;
+  padding:0 16px;
+  pointer-events:none;
+}
+nav{
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:6px 8px;
+  border-radius:999px;
+  background:rgba(12,12,20,.68);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 12px 40px -10px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);
+}
+nav::-webkit-scrollbar{display:none}
+.nav-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px 6px 10px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.88rem;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  border-right:1px solid rgba(255,255,255,.1);
+  margin-right:4px;
+}
+.nav-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent-3);
+  box-shadow:0 0 12px var(--accent-3);
+  animation:pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.nav-link{
+  color:var(--mute);
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:500;
+  padding:6px 14px;
+  border-radius:999px;
+  white-space:nowrap;
+  transition:color .2s, background .2s, box-shadow .2s;
+}
+.nav-link:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.nav-link.on{
+  color:#fff;
+  background:linear-gradient(135deg, rgba(139,92,246,.35), rgba(56,189,248,.22));
+  border:1px solid rgba(167,139,250,.35);
+  box-shadow:0 0 20px -4px rgba(139,92,246,.45);
+}
 
-    :focus-visible {
-      outline: 2px solid var(--r);
-      outline-offset: 2px;
-    }
+/* Sections */
+main{position:relative;z-index:1}
+section{
+  position:relative;
+  padding:96px max(24px, calc(50% - 540px));
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#c4b5fd;
+  background:rgba(139,92,246,.12);
+  border:1px solid rgba(139,92,246,.28);
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(2.6rem, 6.8vw, 4.6rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.04em;
+  margin:0 0 16px;
+  background:linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+h2{
+  font-size:clamp(1.9rem, 4vw, 2.75rem);
+  font-weight:700;
+  letter-spacing:-.03em;
+  margin:0 0 12px;
+  line-height:1.15;
+}
+.sec-sub{color:var(--mute);max-width:60ch;margin:0 0 40px;font-size:1.02rem}
+h3{margin:0 0 8px;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+p{margin:0;color:var(--mute)}
+small,.code{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#c4b5fd}
 
-    /* Sections & Sticky Stacking */
-    section {
-      --c: var(--r);
-      position: relative;
-      padding: 72px max(20px, calc(50% - 480px));
-      min-height: calc(100vh - 52px);
-      background: var(--bg);
-    }
-    section:nth-of-type(even) { background: var(--alt); }
-    .pinned section {
-      position: sticky;
-      box-shadow: 0 -12px 30px rgba(0, 0, 0, .18);
-    }
+/* Hero */
+#beranda{
+  min-height:calc(100vh - 80px);
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:48px;
+  align-items:center;
+  padding-top:64px;
+}
+@media(max-width:860px){#beranda{grid-template-columns:1fr;text-align:center;padding-top:40px}.hero-actions{justify-content:center}.eyebrow{margin-left:auto;margin-right:auto}}
+#bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.28;z-index:-1}
+.role-text{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:500;color:#cbd5e1;margin-bottom:20px}
+.code-pill{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.82rem;
+  color:#7dd3fc;
+  background:rgba(56,189,248,.08);
+  border:1px solid rgba(56,189,248,.22);
+  padding:6px 14px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-    /* Horizontal scroll rail for #proyek */
-    .rail {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      padding: 8px 2px 16px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--line) transparent;
-    }
-    .rail > .card { flex: 0 0 min(340px, 82vw); }
-    .pinned #proyek {
-      padding-top: 0;
-      padding-bottom: 0;
-    }
-    .pinned #proyek .pin {
-      position: sticky;
-      top: calc(56px + env(safe-area-inset-top, 0px));
-      height: calc(100vh - 56px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .pinned #proyek .rail {
-      overflow: visible;
-      will-change: transform;
-    }
-    .pinned #proyek .rail .rv {
-      opacity: 1;
-      transform: none;
-    }
+/* Buttons */
+button,.btn{
+  font:500 .9rem 'Inter',sans-serif;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:999px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  transition:transform .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+button:hover,.btn:hover{
+  transform:translateY(-2px);
+  background:var(--surface-hover);
+  border-color:rgba(255,255,255,.22);
+}
+.btn-primary{
+  background:linear-gradient(135deg, #8b5cf6, #6366f1);
+  border-color:rgba(196,181,253,.4);
+  color:#fff;
+  box-shadow:0 8px 28px -6px rgba(139,92,246,.55);
+}
+.btn-primary:hover{
+  background:linear-gradient(135deg, #9d72ff, #7275f5);
+  box-shadow:0 12px 34px -6px rgba(139,92,246,.7);
+}
+.btn-sm{padding:6px 14px;font-size:.8rem}
 
-    /* Typography */
-    h1 {
-      font-size: clamp(2.6rem, 8vw, 5rem);
-      font-weight: 800;
-      line-height: 1;
-      margin: 0 0 16px;
-    }
-    h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      margin: 0 0 32px;
-    }
-    h2::after {
-      content: '';
-      display: block;
-      width: 72px;
-      height: 7px;
-      border-radius: 4px;
-      background: var(--c);
-    }
-    h3 {
-      margin: 0 0 6px;
-      font-size: 1.15rem;
-      line-height: 1.35;
-    }
-    p {
-      margin: 0;
-      color: var(--mute);
-      max-width: 65ch;
-    }
-    small, .code {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--c);
-    }
+/* Hero Art */
+.hero-card{
+  position:relative;
+  border-radius:28px;
+  padding:28px;
+  background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.hero-art{width:100%;max-width:340px;margin:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.eye{animation:blink 4s infinite;transform-origin:160px 112px}@keyframes blink{46%,50%{transform:scaleY(.1)}}
+.hand{animation:tap .35s ease-in-out infinite alternate}.hand+.hand{animation-delay:.17s}@keyframes tap{to{transform:translateY(4px)}}
+.float{animation:bob 3.2s ease-in-out infinite}
 
-    /* Hero */
-    #beranda {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 32px;
-      align-items: center;
-      min-height: 90vh;
-    }
-    #bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .45;
-    }
-    #beranda > div { position: relative; }
+/* Bento Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  backdrop-filter:blur(12px);
+  overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), border-color .28s, background .28s, box-shadow .28s;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%), rgba(139,92,246,.14), transparent 55%);
+  opacity:0;
+  transition:opacity .35s;
+  pointer-events:none;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border-hover);
+  background:var(--surface-hover);
+  box-shadow:0 20px 50px -20px rgba(139,92,246,.28);
+}
+.card:hover::before{opacity:1}
 
-    /* Cards & Grids */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--c);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-h);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
+/* About Box */
+.about-box{
+  max-width:860px;
+  font-size:1.12rem;
+  line-height:1.8;
+  color:#cbd5e1;
+  padding:32px;
+  border-radius:24px;
+  background:linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+}
 
-    /* Timeline */
-    .line {
-      position: relative;
-      display: grid;
-      gap: 20px;
-      padding-left: 36px;
-    }
-    .line::before {
-      content: '';
-      position: absolute;
-      left: 8px;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: linear-gradient(var(--r), var(--y), var(--m));
-    }
-    .line .card::before {
-      content: '';
-      position: absolute;
-      left: -35px;
-      top: 22px;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: var(--c);
-      border: 3px solid var(--bg);
-    }
-    .line .card { position: relative; }
-    .line > :nth-child(3n+2), .grid > :nth-child(3n+2) { --c: var(--y); }
-    .line > :nth-child(3n), .grid > :nth-child(3n) { --c: var(--m); }
+/* Timeline */
+.timeline{position:relative;display:grid;gap:18px;padding-left:32px}
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:9px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  background:linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+  opacity:.6;
+}
+.timeline .card{position:relative}
+.timeline .card::after{
+  content:'';
+  position:absolute;
+  left:-29px;
+  top:28px;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 0 14px var(--accent);
+}
+.timeline .card:nth-child(3n+2)::after{background:var(--accent-2);box-shadow:0 0 14px var(--accent-2)}
+.timeline .card:nth-child(3n)::after{background:var(--accent-3);box-shadow:0 0 14px var(--accent-3)}
 
-    /* Skill Chips */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chips > * {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 3px 12px;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .rv .chips > * {
-      opacity: 0;
-      transform: scale(.4);
-      transition: .4s;
-    }
-    .rv.in .chips > * {
-      opacity: 1;
-      transform: none;
-    }
-    .chips > :nth-child(2n) { transition-delay: .15s; }
-    .chips > :nth-child(3n) { transition-delay: .3s; }
+/* Skill Animated Icons */
+.skill-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.skill-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  background:rgba(139,92,246,.14);
+  border:1px solid rgba(167,139,250,.28);
+  color:#c4b5fd;
+}
+.skill-icon svg{width:22px;height:22px}
+.anim-pulse{animation:sk-pulse 2.6s ease-in-out infinite}
+.anim-spin{animation:sk-spin 9s linear infinite}
+.anim-bob{animation:sk-bob 2.8s ease-in-out infinite}
+.anim-sway{animation:sk-sway 3.2s ease-in-out infinite}
+.anim-spark{animation:sk-spark 2.4s ease-in-out infinite}
+@keyframes sk-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+@keyframes sk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes sk-sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes sk-spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(10deg)}}
 
-    /* 2. Skill animated SVG icons */
-    .skill-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .skill-head h3 { margin: 0; }
-    .skill-icon {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: var(--alt);
-      border: 1px solid var(--line);
-      color: var(--c);
-    }
-    .skill-icon svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-    .sk-pulse { animation: sk-pulse 2.4s ease-in-out infinite; }
-    .sk-spin { animation: sk-spin 9s linear infinite; }
-    .sk-bob { animation: sk-bob 3s ease-in-out infinite; }
-    .sk-sway { animation: sk-sway 3.4s ease-in-out infinite; transform-origin: center; }
-    .sk-sparkle { animation: sk-sparkle 2.2s ease-in-out infinite; }
-    @keyframes sk-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.12); opacity: .82; } }
-    @keyframes sk-spin { to { transform: rotate(360deg); } }
-    @keyframes sk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes sk-sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
-    @keyframes sk-sparkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: .95; } 50% { transform: scale(1.18) rotate(12deg); opacity: 1; } }
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:.8rem;
+  font-weight:500;
+  color:#e2e8f0;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  padding:4px 12px;
+  border-radius:999px;
+}
 
-    /* Reveal Animations */
-    .rv {
-      opacity: 0;
-      transition: opacity .7s, transform .7s;
-    }
-    .up { transform: translateY(60px); }
-    .side { transform: translateX(-80px); }
-    .line > .side:nth-child(even) { transform: translateX(80px); }
-    .pop { transform: scale(.7); }
-    .flip { transform: perspective(800px) rotateX(-70deg); }
-    .turn { transform: perspective(800px) rotateY(40deg); }
-    .rv.in { opacity: 1; transform: none; }
+/* Projects */
+.shot{
+  aspect-ratio:16/10;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg, rgba(139,92,246,.14), rgba(56,189,248,.08));
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:18px;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .shot img{transform:scale(1.04)}
+.shot-label{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#c4b5fd;letter-spacing:.03em}
+.proj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 
-    /* 3. Project Shots & Full Preview Modal */
-    .shot {
-      aspect-ratio: 16/10;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 8px;
-      background: var(--alt);
-      margin-bottom: 14px;
-    }
-    .shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .shot-clickable {
-      cursor: pointer;
-      position: relative;
-    }
-    .shot-clickable::after {
-      content: 'Klik untuk lihat full';
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: rgba(25, 20, 51, .55);
-      color: #fff;
-      font-size: .82rem;
-      font-family: 'JetBrains Mono', monospace;
-      opacity: 0;
-      transition: opacity .25s ease;
-    }
-    .shot-clickable:hover::after { opacity: 1; }
-    .proj-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-      align-items: center;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15, 12, 28, .72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .25s ease;
-    }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .modal-box {
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--r);
-      border-radius: 18px;
-      width: min(760px, 100%);
-      max-height: 90vh;
-      overflow: auto;
-      padding: 24px;
-      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .55);
-      transform: scale(.94) translateY(12px);
-      transition: transform .28s cubic-bezier(.22, 1, .36, 1);
-      position: relative;
-    }
-    .modal-backdrop.open .modal-box { transform: scale(1) translateY(0); }
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-    .modal-shot {
-      aspect-ratio: 16/9;
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--alt);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-    }
-    .modal-shot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: var(--alt);
-    }
-    .modal-box h3 {
-      font-size: 1.45rem;
-      margin-bottom: 8px;
-      padding-right: 40px;
-    }
-    .modal-box p {
-      max-width: none;
-      margin-bottom: 18px;
-    }
-    .modal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: flex-end;
-    }
+/* Modal Preview */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(4,4,10,.82);
+  backdrop-filter:blur(12px);
+  display:grid;place-items:center;
+  padding:20px;
+}
+.modal-box{
+  width:min(760px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:24px;
+  background:#0e0e18;
+  border:1px solid rgba(255,255,255,.14);
+  padding:28px;
+  box-shadow:0 30px 90px rgba(0,0,0,.85);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.modal-shot{
+  aspect-ratio:16/9;
+  border-radius:16px;
+  background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(56,189,248,.12));
+  border:1px solid rgba(255,255,255,.09);
+  display:grid;place-items:center;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+.modal-shot img{width:100%;height:100%;object-fit:cover}
 
-    /* Hero SVG Illustration */
-    .hero-art {
-      width: 100%;
-      max-width: 380px;
-      margin: auto;
-      display: block;
-    }
-    .bob { animation: bob 4s ease-in-out infinite; }
-    @keyframes bob { 50% { transform: translateY(-8px); } }
-    .eye {
-      animation: blink 4s infinite;
-      transform-origin: 160px 112px;
-    }
-    @keyframes blink { 46%, 50% { transform: scaleY(.1); } }
-    .hand { animation: tap .35s ease-in-out infinite alternate; }
-    .hand + .hand { animation-delay: .17s; }
-    @keyframes tap { to { transform: translateY(5px); } }
-    .float { animation: bob 3s ease-in-out infinite; }
+/* Contact Cards with Animated Icons */
+#kontak{text-align:center}
+#kontak .sec-sub{margin-left:auto;margin-right:auto}
+.contact-card{
+  text-decoration:none;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  padding:28px 20px;
+}
+.contact-icon{
+  width:52px;height:52px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(139,92,246,.22), rgba(56,189,248,.14));
+  border:1px solid rgba(167,139,250,.32);
+  color:#e9d5ff;
+  margin-bottom:4px;
+  transition:transform .3s, box-shadow .3s;
+}
+.contact-card:hover .contact-icon{
+  transform:scale(1.12) rotate(-6deg);
+  box-shadow:0 0 28px -4px rgba(139,92,246,.65);
+}
+.contact-icon svg{width:24px;height:24px}
+.contact-val{font-size:.9rem;color:var(--mute);overflow-wrap:anywhere}
+.copy-btn{margin-top:6px;padding:4px 12px;font-size:.76rem}
 
-    /* Buttons & Controls */
-    button, .btn {
-      font: inherit;
-      font-size: .9rem;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 6px 16px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      transition: transform .2s, border-color .2s, opacity .2s;
-    }
-    button:hover, .btn:hover { border-color: var(--c); }
-    .main {
-      background: var(--r);
-      color: var(--bg);
-      border-color: var(--r);
-    }
-    .main:hover { opacity: .92; }
-    .tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .copy-btn {
-      margin-top: 10px;
-      padding: 3px 10px;
-      font-size: .78rem;
-      background: transparent;
-      border-color: var(--line);
-      color: var(--mute);
-    }
-    .copy-btn:hover {
-      color: var(--ink);
-      border-color: var(--c);
-    }
+/* Reveal Animation */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
 
-    /* 4. Kontak Section with Animated Icons & Glow */
-    #kontak {
-      background: #191433;
-      color: #fff;
-      --ink: #fff;
-      --mute: #c5bfea;
-      --card: #29234a;
-      --line: #4a4178;
-      --c: #ffc145;
-      --bg: #191433;
-      --alt: #29234a;
-      text-align: center;
-    }
-    #kontak h2::after { margin: auto; }
-    #kontak p { margin: auto; }
-    #kontak .grid { margin-top: 32px; }
-    #kontak a.card {
-      color: #fff;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    #kontak .card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--c);
-      transition: transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease, border-color .32s ease;
-    }
-    #kontak .card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
-      opacity: 0;
-      transition: opacity .32s ease;
-      pointer-events: none;
-    }
-    #kontak .card:hover {
-      transform: translateY(-8px) scale(1.02);
-      border-color: var(--c);
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, .6), 0 0 22px -6px var(--c);
-    }
-    #kontak .card:hover::after { opacity: 1; }
-    .contact-icon {
-      width: 46px;
-      height: 46px;
-      margin: 0 auto 12px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid var(--line);
-      color: var(--c);
-      transition: transform .3s ease, background-color .3s ease, border-color .3s ease;
-    }
-    .contact-icon svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-    }
-    .contact-icon.anim-float { animation: sk-bob 3.2s ease-in-out infinite; }
-    .contact-icon.anim-pulse { animation: sk-pulse 2.6s ease-in-out infinite; }
-    #kontak .card:hover .contact-icon {
-      transform: scale(1.12) rotate(-6deg);
-      border-color: var(--c);
-      background: rgba(255, 255, 255, .12);
-      animation: contact-wiggle .55s ease-in-out;
-    }
-    @keyframes contact-wiggle {
-      0%, 100% { transform: scale(1.12) rotate(0deg); }
-      25% { transform: scale(1.14) rotate(-10deg); }
-      75% { transform: scale(1.14) rotate(10deg); }
-    }
+/* Footer */
+footer{
+  text-align:center;
+  padding:32px 24px 64px;
+  color:var(--subtle);
+  font-size:.86rem;
+  border-top:1px solid rgba(255,255,255,.06);
+}
 
-    /* Wave Divider */
-    .wave {
-      position: absolute;
-      left: 0;
-      top: -1px;
-      width: 100%;
-      height: 50px;
-      overflow: hidden;
-      fill: var(--wave);
-    }
-    .wave path { animation: wave 7s linear infinite; }
-    @keyframes wave { to { transform: translateX(-600px); } }
+/* Edit Toolbar */
+#edit-btn{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  background:linear-gradient(135deg, #8b5cf6, #6366f1);
+  color:#fff;border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 10px 30px rgba(139,92,246,.45);
+}
+#status{
+  position:fixed;left:20px;bottom:20px;z-index:60;
+  background:#11111c;color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:12px;padding:8px 14px;font-size:.84rem;
+}
+#status:empty,[hidden]{display:none!important}
+.editing [contenteditable]{outline:1px dashed rgba(167,139,250,.65);border-radius:6px;padding:2px 4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+input[type=url]{width:100%;margin-top:10px;padding:8px 12px;border-radius:10px;background:#0b0b14;color:#fff;border:1px solid var(--border);font:inherit;font-size:.85rem}
 
-    /* Editing & Status */
-    .editing [contenteditable] { border-bottom: 1px dashed var(--c); }
-    input {
-      width: 100%;
-      margin-top: 8px;
-      padding: 6px;
-      font: inherit;
-    }
-    #edit {
-      position: fixed;
-      right: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      z-index: 6;
-      background: var(--ink);
-      color: var(--bg);
-    }
-    #status {
-      position: fixed;
-      left: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-      z-index: 6;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 4px 12px;
-      font-size: .85rem;
-    }
-    #status:empty, [hidden] { display: none !important; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before {
-        animation: none !important;
-        transition: none !important;
-      }
-      .rv, .rv .chips > * {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      html { scroll-behavior: auto; }
-    }
-  </style>
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
-  <nav id="nav"></nav>
-  <main id="app"></main>
-  <div id="status" role="status"></div>
-  <button id="edit" hidden></button>
+<div class="magic-bg" aria-hidden="true"></div>
+<div class="magic-grid" aria-hidden="true"></div>
 
-  <script>
-    let D = {
-      name: "Hisyam Akmal Maulana",
-      role: "Junior Web Developer · Programmer PHP & Laravel",
-      about: "Mahasiswa Sistem Informasi Universitas Muria Kudus. Saya membangun aplikasi web dengan PHP, dengan Laravel sebagai andalan utama proyek, serta MySQL/MariaDB.",
-      email: "akmallana56@gmail.com",
-      phone: "08886570825",
-      linkedin: "https://linkedin.com/in/hisyam-akmal-maulana",
-      github: "https://github.com/akmalhisyam04",
-      skills: [
-        { g: "Framework & bahasa utama", l: "Laravel, PHP" },
-        { g: "Web development", l: "CodeIgniter 4, HTML5, CSS3, JavaScript, Bootstrap, RESTful API" },
-        { g: "Database", l: "MySQL, MariaDB, Microsoft SQL Server, SQL, Database Design, CRUD" },
-        { g: "Tools", l: "Git, GitHub, VS Code, XAMPP, Composer, Postman" },
-        { g: "UI & pendukung", l: "Responsive Web Design, UI Implementation, Canva, AI-Assisted Development, Microsoft Office" },
-        { g: "Soft skills", l: "Problem Solving, Kerja Tim, Komunikasi Teknis, Manajemen Waktu, Berpikir Analitis, Adaptif, Teliti, Terus Belajar" }
-      ],
-      exp: [
-        { w: "Nov 2025 – Jan 2026 · PT. Humanika Mitra Solusi", t: "Junior Web Developer / Production Team Intern", d: "Magang 3 bulan di tim produksi." },
-        { w: "Web development", t: "Aplikasi web responsif", d: "Mengembangkan dan merawat aplikasi web untuk kebutuhan klien dan proses bisnis." },
-        { w: "Pengembangan fitur", t: "Fitur dengan PHP", d: "Mengembangkan dan menyempurnakan fitur dengan PHP dan teknologi web modern." },
-        { w: "Antarmuka", t: "Implementasi UI", d: "Membuat UI yang mudah dipakai, dengan alur yang jelas dan responsif." },
-        { w: "Database", t: "Database dan CRUD", d: "Mengelola database relasional MySQL/MariaDB, query, struktur data, dan CRUD." },
-        { w: "Kualitas", t: "Debugging dan testing", d: "Menelusuri dan memperbaiki masalah teknis agar aplikasi stabil." },
-        { w: "Kolaborasi", t: "Kerja tim", d: "Bekerja bersama tim lintas fungsi sesuai tenggat proyek." }
-      ],
-      edu: [
-        { w: "2023 – sekarang", t: "S1 Sistem Informasi (S.Kom.), Universitas Muria Kudus", d: "Fakultas Teknik. Mata kuliah relevan: Web Development, Database Management Systems, Software Engineering, Analisis & Perancangan Sistem Informasi, Logika Pemrograman, Arsitektur Database Relasional." }
-      ],
-      projects: [
-        { t: "Slot proyek 2", d: "Ganti dengan proyek Anda yang lain.", i: "", u: "" },
-        { t: "Slot proyek 3", d: "Ganti dengan proyek Anda yang lain.", i: "", u: "" },
-        { t: "Proyek Laravel", d: "Isi nama, fitur, dan peran Anda di proyek ini.", i: "", u: "" }
-      ],
-      certs: [
-        { t: "Nama Sertifikat", d: "Penerbit, tahun", i: "", pdf: false }
-      ]
+<div class="nav-wrap"><nav id="nav"></nav></div>
+<main id="app"></main>
+<footer>© <span id="yr"></span> Hisyam Akmal Maulana — Crafted with Magic Portfolio aesthetic.</footer>
+<div id="modal-root"></div>
+<div id="status" role="status"></div>
+<button id="edit-btn">Edit Konten</button>
+
+<script>
+const DEFAULT_DATA = {
+  name: "Hisyam Akmal Maulana",
+  role: "Junior Web Developer · Programmer PHP & Laravel",
+  about: "Mahasiswa Sistem Informasi Universitas Muria Kudus. Saya membangun aplikasi web dengan PHP, dengan Laravel sebagai andalan utama proyek, serta MySQL/MariaDB.",
+  email: "akmallana56@gmail.com",
+  phone: "08886570825",
+  linkedin: "https://linkedin.com/in/hisyam-akmal-maulana",
+  github: "https://github.com/akmalhisyam04",
+  skills: [
+    {g: "Framework & bahasa utama", l: "Laravel, PHP"},
+    {g: "Web development", l: "CodeIgniter 4, HTML5, CSS3, JavaScript, Bootstrap, RESTful API"},
+    {g: "Database", l: "MySQL, MariaDB, Microsoft SQL Server, SQL, Database Design, CRUD"},
+    {g: "Tools", l: "Git, GitHub, VS Code, XAMPP, Composer, Postman"},
+    {g: "UI & pendukung", l: "Responsive Web Design, UI Implementation, Canva, AI-Assisted Development, Microsoft Office"},
+    {g: "Soft skills", l: "Problem Solving, Kerja Tim, Komunikasi Teknis, Manajemen Waktu, Berpikir Analitis, Adaptif, Teliti, Terus Belajar"}
+  ],
+  exp: [
+    {w: "Nov 2025 – Jan 2026 · PT. Humanika Mitra Solusi", t: "Junior Web Developer / Production Team Intern", d: "Magang 3 bulan di tim produksi."},
+    {w: "Web development", t: "Aplikasi web responsif", d: "Mengembangkan dan merawat aplikasi web untuk kebutuhan klien dan proses bisnis."},
+    {w: "Pengembangan fitur", t: "Fitur dengan PHP", d: "Mengembangkan dan menyempurnakan fitur dengan PHP dan teknologi web modern."},
+    {w: "Antarmuka", t: "Implementasi UI", d: "Membuat UI yang mudah dipakai, dengan alur yang jelas dan responsif."},
+    {w: "Database", t: "Database dan CRUD", d: "Mengelola database relasional MySQL/MariaDB, query, struktur data, dan CRUD."},
+    {w: "Kualitas", t: "Debugging dan testing", d: "Menelusuri dan memperbaiki masalah teknis agar aplikasi stabil."},
+    {w: "Kolaborasi", t: "Kerja tim", d: "Bekerja bersama tim lintas fungsi sesuai tenggat proyek."}
+  ],
+  edu: [
+    {w: "2023 – sekarang", t: "S1 Sistem Informasi (S.Kom.), Universitas Muria Kudus", d: "Fakultas Teknik. Mata kuliah relevan: Web Development, Database Management Systems, Software Engineering, Analisis & Perancangan Sistem Informasi, Logika Pemrograman, Arsitektur Database Relasional."}
+  ],
+  projects: [
+    {t: "Slot proyek 2", d: "Ganti dengan proyek Anda yang lain.", i: "", u: ""},
+    {t: "Slot proyek 3", d: "Ganti dengan proyek Anda yang lain.", i: "", u: ""},
+    {t: "Proyek Laravel", d: "Isi nama, fitur, dan peran Anda di proyek ini.", i: "", u: ""}
+  ],
+  certs: [
+    {t: "Nama Sertifikat", d: "Penerbit, tahun", i: "", pdf: false}
+  ]
+};
+
+const SKILL_ICONS = [
+  ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'],
+  ['anim-bob', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'],
+  ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>'],
+  ['anim-spin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'],
+  ['anim-sway', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>'],
+  ['anim-spark', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2-6.3-4.5-6.3 4.5 2.3-7.2-6-4.4h7.6z"/></svg>']
+];
+
+const CONTACT_ICONS = {
+  email: ['anim-bob', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg>'],
+  phone: ['anim-sway', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>'],
+  linkedin: ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>'],
+  github: ['anim-spark', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>']
+};
+
+const STORAGE_KEY = 'hisyam_magic_portfolio_v1';
+let D = (() => {
+  try { return {...DEFAULT_DATA, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; }
+  catch { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+})();
+let editing = false, typer;
+const $ = id => document.getElementById(id);
+const app = $('app');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('yr').textContent = new Date().getFullYear();
+
+function say(msg) {
+  const el = $('status');
+  el.textContent = msg;
+  clearTimeout(say._t);
+  say._t = setTimeout(() => { el.textContent = ''; }, 2400);
+}
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(D)); say('Perubahan tersimpan'); }
+  catch { say('Gagal menyimpan'); }
+}
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  if (props) Object.assign(el, props);
+  el.append(...children.filter(Boolean));
+  return el;
+}
+function text(tag, obj, key, cls) {
+  const el = h(tag, {textContent: obj[key], className: cls || ''});
+  if (editing) {
+    el.contentEditable = 'true';
+    el.onblur = () => {
+      const v = el.textContent.trim();
+      if (v !== obj[key]) { obj[key] = v; save(); }
     };
+  }
+  return el;
+}
+const tools = (...items) => editing ? h('div', {className: 'tools'}, ...items) : null;
+const act = (label, fn) => h('button', {className: 'btn-sm', textContent: label, onclick: () => { fn(); save(); render(); }});
 
-    const BASE = JSON.parse(JSON.stringify(D));
-    const STORAGE_KEY = 'porto_hisyam_data_v1';
-    const THEME_KEY = 'porto_hisyam_theme_v1';
-    const $ = i => document.getElementById(i);
-    const app = $('app');
-    const btn = $('edit');
-    const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    let editing = false, canEdit = true, ref = null, assets = null, ready = false, chain = Promise.resolve(), typer, statusTimer;
+function openModal(p) {
+  const root = $('modal-root');
+  const close = () => { root.innerHTML = ''; };
+  const img = p.i ? h('img', {src: p.i, alt: p.t}) : h('span', {className: 'shot-label', textContent: '<preview_proyek />'});
+  const box = h('div', {className: 'modal-box'},
+    h('div', {className: 'modal-head'},
+      h('h3', {textContent: p.t}),
+      h('button', {className: 'btn-sm', textContent: 'Tutup', onclick: close})
+    ),
+    h('div', {className: 'modal-shot'}, img),
+    h('p', {textContent: p.d, style: 'margin-bottom:20px;line-height:1.7'}),
+    p.u ? h('a', {className: 'btn btn-primary', href: p.u, target: '_blank', rel: 'noopener', textContent: 'Kunjungi Tautan Proyek'}) : null
+  );
+  const backdrop = h('div', {className: 'modal-backdrop', onclick: e => { if (e.target === backdrop) close(); }}, box);
+  root.replaceChildren(backdrop);
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') $('modal-root').innerHTML = ''; });
 
-    // Load localStorage fallback if available
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) D = JSON.parse(JSON.stringify({ ...BASE, ...JSON.parse(saved) }));
-    } catch (e) {}
+const coderSVG = `<svg class="hero-art" viewBox="0 0 320 300" role="img" aria-label="Ilustrasi programmer">
+<circle cx="160" cy="150" r="126" fill="rgba(139,92,246,0.12)" stroke="rgba(167,139,250,0.22)" stroke-width="1"/>
+<g class="bob">
+  <path d="M95 240q0-80 65-80t65 80" fill="#6366f1"/>
+  <circle cx="160" cy="112" r="50" fill="#f1c29b"/>
+  <path d="M108 112q-6-62 52-62t52 62q-14-34-40-30-30 18-64 30" fill="#1e1b2e"/>
+  <g class="eye" fill="#0f172a"><circle cx="142" cy="112" r="5"/><circle cx="178" cy="112" r="5"/></g>
+  <path d="M147 134q13 11 26 0" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M106 116V98a54 54 0 01108 0v18" fill="none" stroke="#38bdf8" stroke-width="7"/>
+  <rect x="98" y="102" width="16" height="30" rx="8" fill="#38bdf8"/>
+  <rect x="206" y="102" width="16" height="30" rx="8" fill="#38bdf8"/>
+</g>
+<circle class="hand" cx="105" cy="233" r="12" fill="#f1c29b"/>
+<circle class="hand" cx="215" cy="233" r="12" fill="#f1c29b"/>
+<path d="M112 188h96l-6 52h-84z" fill="#1e1b4b" stroke="rgba(167,139,250,0.4)" stroke-width="2"/>
+<circle cx="160" cy="214" r="8" fill="#10b981"/>
+<rect x="70" y="240" width="180" height="10" rx="5" fill="#475569"/>
+<g font-family="JetBrains Mono,monospace" font-size="20" font-weight="600">
+  <text class="float" x="22" y="88" fill="#a78bfa">&lt;?php</text>
+  <text class="float" x="246" y="72" fill="#38bdf8" style="animation-delay:-1s">{ }</text>
+  <text class="float" x="252" y="182" fill="#34d399" style="animation-delay:-2s">=&gt;</text>
+</g></svg>`;
 
-    // Theme management
-    const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    const isDark = () => {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr) return attr === 'dark';
-      return matchMedia('(prefers-color-scheme:dark)').matches;
-    };
-    function toggleTheme() {
-      const next = isDark() ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      const tb = $('theme-btn');
-      if (tb) tb.textContent = next === 'dark' ? '☀ Terang' : '☾ Gelap';
-      updateWaveColor();
-    }
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold: .12});
+const rv = el => { if (!editing) { el.classList.add('rv'); io.observe(el); } return el; };
 
-    function h(t, p, ...k) {
-      const e = document.createElement(t);
-      Object.assign(e, p);
-      e.append(...k.filter(Boolean));
-      return e;
-    }
+function attachGlow(el) {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  return el;
+}
 
-    const say = t => {
-      $('status').textContent = t;
-      clearTimeout(statusTimer);
-      if (t) statusTimer = setTimeout(() => { $('status').textContent = ''; }, 2800);
-    };
+function render() {
+  document.body.classList.toggle('editing', editing);
+  io.disconnect();
+  clearInterval(typer);
 
-    function copyText(txt, label) {
-      const fallbackCopy = () => {
-        const ta = document.createElement('textarea');
-        ta.value = txt;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          say(label + ' disalin');
-        } catch (e) {
-          say('Gagal menyalin ' + label);
-        }
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => say(label + ' disalin'), fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
+  const cv = h('canvas', {id: 'bg', ariaHidden: 'true'});
+  const cmd = h('div', {className: 'code-pill'});
+  const s = `php artisan hello --name="${D.name}"`;
+  let n = 0;
+  if (still || editing) cmd.textContent = s;
+  else typer = setInterval(() => { cmd.textContent = s.slice(0, ++n); if (n >= s.length) clearInterval(typer); }, 45);
 
-    function save() {
-      const c = JSON.parse(JSON.stringify(D));
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
-      if (!ref || !ready) {
-        say('Tersimpan lokal');
-        return;
-      }
-      chain = chain.then(() => ref.set(c)).then(() => say('Tersimpan'), () => say('Tersimpan lokal'));
-    }
+  const hero = h('section', {id: 'beranda'},
+    cv,
+    h('div', {},
+      h('span', {className: 'eyebrow', textContent: 'Available for collaboration'}),
+      h('br'),
+      cmd,
+      text('h1', D, 'name'),
+      text('p', D, 'role', 'role-text'),
+      h('div', {className: 'hero-actions'},
+        h('a', {className: 'btn btn-primary', href: '#proyek', textContent: 'Lihat Proyek'}),
+        h('a', {className: 'btn', href: '#kontak', textContent: 'Mari Bekerja Sama'})
+      )
+    ),
+    h('div', {className: 'hero-card', innerHTML: coderSVG})
+  );
 
-    function text(t, o, k) {
-      const e = h(t, { textContent: o[k] });
-      if (editing) {
-        e.contentEditable = 'true';
-        e.onblur = () => {
-          const v = e.textContent.trim();
-          if (v !== o[k]) {
-            o[k] = v;
-            save();
-          }
-        };
-      }
-      return e;
-    }
+  const aboutSec = h('section', {id: 'tentang'},
+    h('span', {className: 'eyebrow', textContent: 'About'}),
+    h('h2', {textContent: 'Tentang saya'}),
+    rv(h('div', {className: 'about-box'}, text('p', D, 'about')))
+  );
 
-    const tools = (...k) => editing && h('div', { className: 'tools' }, ...k);
-    const act = (l, fn) => h('button', { type: 'button', textContent: l, onclick: () => { fn(); save(); render(); } });
+  const expSec = h('section', {id: 'pengalaman'},
+    h('span', {className: 'eyebrow', textContent: 'Experience'}),
+    h('h2', {textContent: 'Pengalaman'}),
+    h('p', {className: 'sec-sub', textContent: 'Rekam jejak pengembangan web, implementasi fitur, dan kolaborasi tim.'}),
+    h('div', {className: 'timeline'}, ...D.exp.map((x, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        text('small', x, 'w'),
+        text('h3', x, 't'),
+        text('p', x, 'd'),
+        tools(act('Hapus', () => D.exp.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah pengalaman', () => D.exp.push({w: 'Tahun', t: 'Judul', d: 'Deskripsi.'})))
+  );
 
-    function upload(o, pdf) {
-      const f = h('input', { type: 'file', hidden: true, accept: 'image/*' + (pdf ? ',application/pdf' : '') });
-      f.onchange = async () => {
-        const x = f.files[0];
-        if (!x) return;
-        say('Mengunggah…');
-        if (assets) {
-          try {
-            o.i = (await assets.upload(x)).id;
-            if (pdf) o.pdf = x.type === 'application/pdf';
-            save();
-            render();
-            say('Terunggah');
-          } catch (e) {
-            say('Gagal mengunggah: ' + e.message);
-          }
-        } else {
-          const r = new FileReader();
-          r.onload = () => {
-            o.i = r.result;
-            if (pdf) o.pdf = x.type === 'application/pdf';
-            save();
-            render();
-            say('Terunggah (lokal)');
-          };
-          r.onerror = () => say('Gagal membaca file');
-          r.readAsDataURL(x);
-        }
-      };
-      return h('span', {}, h('button', { type: 'button', textContent: 'Unggah file', onclick: () => f.click() }), f);
-    }
-
-    const imgSrc = i => !i ? '' : (i.startsWith('data:') ? i : '/_blob/' + i);
-
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    }), { threshold: .15 });
-
-    let dist = 0;
-    const startOf = el => {
-      let y = app.offsetTop;
-      for (const x of app.children) {
-        if (x === el) break;
-        y += x.offsetHeight;
-      }
-      return y - $('nav').offsetHeight;
-    };
-
-    function layout() {
-      const pin = !editing && !still;
-      const p = $('proyek');
-      if (!p) return;
-      const rail = p.querySelector('.rail');
-      const box = p.querySelector('.pin');
-      const nh = $('nav').offsetHeight;
-      document.body.classList.toggle('pinned', pin);
-      p.style.height = '';
-      rail.style.transform = '';
-      dist = 0;
-      if (pin) {
-        dist = Math.max(0, rail.scrollWidth - rail.clientWidth);
-        if (box.scrollHeight > innerHeight - nh + 2) {
-          document.body.classList.remove('pinned');
-          dist = 0;
-          pinRest();
-        } else {
-          p.style.height = (innerHeight - nh + dist) + 'px';
-        }
-      }
-      pinRest();
-      onScroll();
-    }
-
-    function pinRest() {
-      const nh = $('nav').offsetHeight;
-      const on = !editing && !still;
-      for (const x of app.children) {
-        x.style.position = on ? 'sticky' : '';
-        x.style.top = on ? Math.min(nh, innerHeight - x.offsetHeight) + 'px' : '';
-      }
-    }
-
-    function onScroll() {
-      const p = $('proyek');
-      if (!p) return;
-      if (dist) {
-        p.querySelector('.rail').style.transform = `translateX(${-Math.min(dist, Math.max(0, scrollY - startOf(p)))}px)`;
-      }
-      let cur = app.firstElementChild;
-      for (const x of app.children) {
-        if (scrollY + innerHeight / 2 >= startOf(x)) cur = x;
-      }
-      for (const a of $('nav').querySelectorAll('a.nav-link')) {
-        a.classList.toggle('on', a.hash === '#' + cur.id);
-      }
-    }
-
-    function updateWaveColor() {
-      const foot = $('kontak');
-      if (!foot) return;
-      const prev = foot.previousElementSibling;
-      if (!prev) return;
-      const cs = getComputedStyle(document.documentElement);
-      const prevBg = getComputedStyle(prev).backgroundColor;
-      const fallback = cs.getPropertyValue('--alt').trim() || cs.getPropertyValue('--bg').trim();
-      foot.style.setProperty('--wave', (!prevBg || prevBg === 'rgba(0, 0, 0, 0)' || prevBg === 'transparent') ? fallback : prevBg);
-    }
-
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', layout);
-    document.fonts?.ready.then(layout);
-
-    const fx = (el, c) => {
-      if (!editing) {
-        el.classList.add('rv', c);
-        io.observe(el);
-      }
-      return el;
-    };
-    const sec = (id, title, ...k) => h('section', { id }, title && h('h2', { textContent: title }), ...k);
-    function card(o, c, ...k) { return fx(h('div', { className: 'card' }, ...k), c); }
-
-    const coder = `<svg class="hero-art" viewBox="0 0 320 300" role="img" aria-label="Kartun programmer sedang mengetik">
-      <circle cx="160" cy="150" r="130" style="fill:var(--alt)"/>
-      <g class="bob">
-        <path d="M95 240q0-80 65-80t65 80" fill="#ff6a5f"/>
-        <circle cx="160" cy="112" r="50" fill="#f2b98f"/>
-        <path d="M108 112q-6-62 52-62t52 62q-14-34-40-30-30 18-64 30" fill="#2b2140"/>
-        <g class="eye" fill="#191433">
-          <circle cx="142" cy="112" r="5"/>
-          <circle cx="178" cy="112" r="5"/>
-        </g>
-        <path d="M147 134q13 11 26 0" fill="none" stroke="#191433" stroke-width="4" stroke-linecap="round"/>
-        <path d="M106 116V98a54 54 0 01108 0v18" fill="none" stroke="#4fe0c0" stroke-width="8"/>
-        <rect x="98" y="102" width="16" height="30" rx="8" fill="#4fe0c0"/>
-        <rect x="206" y="102" width="16" height="30" rx="8" fill="#4fe0c0"/>
-      </g>
-      <circle class="hand" cx="105" cy="233" r="13" fill="#f2b98f"/>
-      <circle class="hand" cx="215" cy="233" r="13" fill="#f2b98f"/>
-      <path d="M112 188h96l-6 52h-84z" fill="#40376b"/>
-      <circle cx="160" cy="214" r="9" fill="#ffc145"/>
-      <rect x="70" y="240" width="180" height="11" rx="5" fill="#6d63a8"/>
-      <g font-family="monospace" font-size="24" font-weight="bold">
-        <text class="float" x="30" y="90" style="fill:var(--r)">&lt;?php</text>
-        <text class="float" x="245" y="70" style="fill:var(--y);animation-delay:-1s">{ }</text>
-        <text class="float" x="255" y="180" style="fill:var(--m);animation-delay:-2s">=&gt;</text>
-      </g>
-    </svg>`;
-
-    const skillIcons = [
-      ['sk-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>'],
-      ['sk-spin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'],
-      ['sk-bob', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>'],
-      ['sk-spin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'],
-      ['sk-sway', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'],
-      ['sk-sparkle', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>']
-    ];
-
-    const contactIcons = {
-      email: ['anim-float', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'],
-      phone: ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'],
-      linkedin: ['anim-float', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>'],
-      github: ['anim-pulse', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>']
-    };
-
-    let modalEl = null;
-    function closeProjectModal() {
-      if (modalEl) {
-        modalEl.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-    function openProjectModal(p) {
-      if (!modalEl) {
-        modalEl = h('div', {
-          className: 'modal-backdrop',
-          id: 'project-modal',
-          role: 'dialog',
-          ariaModal: 'true',
-          ariaLabel: 'Pratinjau penuh proyek'
-        });
-        modalEl.onclick = e => { if (e.target === modalEl) closeProjectModal(); };
-        document.body.appendChild(modalEl);
-      }
-      const preview = p.i && !p.pdf
-        ? h('img', { src: imgSrc(p.i), alt: p.t })
-        : h('small', { textContent: '< ' + (p.t || 'Pratinjau proyek') + ' />' });
-      const hasUrl = /^(https:\/\/|\/_blob\/|mailto:|tel:|data:)/.test(p.u || '');
-      const box = h('div', { className: 'modal-box' },
-        h('button', { className: 'modal-close', type: 'button', ariaLabel: 'Tutup pratinjau', textContent: '×', onclick: closeProjectModal }),
-        h('div', { className: 'modal-shot' }, preview),
-        h('h3', { textContent: p.t }),
-        h('p', { textContent: p.d }),
-        h('div', { className: 'modal-footer' },
-          hasUrl ? h('a', { className: 'btn main', href: p.u, target: '_blank', rel: 'noopener', textContent: 'Buka proyek' }) : null,
-          h('button', { type: 'button', textContent: 'Tutup', onclick: closeProjectModal })
-        )
-      );
-      modalEl.replaceChildren(box);
-      requestAnimationFrame(() => {
-        modalEl.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-    }
-    addEventListener('keydown', e => { if (e.key === 'Escape') closeProjectModal(); });
-
-    function render() {
-      document.body.classList.toggle('editing', editing);
-      io.disconnect();
-      clearInterval(typer);
-
-      const cmd = h('p', { className: 'code' });
-      const art = h('div', { innerHTML: coder });
-      const cv = h('canvas', { id: 'bg', ariaHidden: 'true' });
-      const s = `php artisan hello --name="${D.name}"`;
-      let n = 0;
-      if (still || editing) cmd.textContent = s;
-      else typer = setInterval(() => {
-        cmd.textContent = s.slice(0, ++n);
-        if (n >= s.length) clearInterval(typer);
-      }, 50);
-
-      const hero = sec('beranda', null, cv,
-        h('div', {},
-          cmd,
-          text('h1', D, 'name'),
-          text('h3', D, 'role'),
-          h('div', { className: 'tools' },
-            h('a', { className: 'btn main', href: '#proyek', textContent: 'Lihat proyek' }),
-            h('a', { className: 'btn', href: '#kontak', textContent: 'Hubungi saya' })
-          )
-        ),
-        art
-      );
-
-      const job = c => (x, i, a) => card(x, c, text('small', x, 'w'), text('h3', x, 't'), text('p', x, 'd'), tools(act('Hapus', () => a.splice(i, 1))));
-      const addJob = (a, l) => tools(act(l, () => a.push({ w: 'Tahun', t: 'Judul', d: 'Keterangan.' })));
-
-      const skills = D.skills.map((x, i) => {
-        const [animCls, svgMarkup] = skillIcons[i % skillIcons.length];
-        const head = h('div', { className: 'skill-head' },
-          h('div', { className: 'skill-icon ' + animCls, ariaHidden: 'true', innerHTML: svgMarkup }),
+  const skillSec = h('section', {id: 'skill'},
+    h('span', {className: 'eyebrow', textContent: 'Tech Stack'}),
+    h('h2', {textContent: 'Skill'}),
+    h('p', {className: 'sec-sub', textContent: 'Teknologi dan alat yang saya gunakan sehari-hari.'}),
+    h('div', {className: 'grid'}, ...D.skills.map((x, i) => {
+      const [anim, svg] = SKILL_ICONS[i % SKILL_ICONS.length];
+      return rv(attachGlow(h('div', {className: 'card'},
+        h('div', {className: 'skill-head'},
+          h('div', {className: 'skill-icon ' + anim, innerHTML: svg}),
           text('h3', x, 'g')
-        );
-        return card(x, 'pop',
-          head,
-          editing ? text('p', x, 'l') : h('div', { className: 'chips' }, ...x.l.split(',').map(v => h('span', { textContent: v.trim() }))),
-          tools(act('Hapus', () => D.skills.splice(i, 1)))
-        );
-      });
+        ),
+        editing ? text('p', x, 'l') : h('div', {className: 'chips'}, ...x.l.split(',').map(v => h('span', {className: 'chip', textContent: v.trim()}))),
+        tools(act('Hapus', () => D.skills.splice(i, 1)))
+      )));
+    })),
+    tools(act('+ Tambah grup', () => D.skills.push({g: 'Grup baru', l: 'Skill 1, Skill 2'})))
+  );
 
-      const shot = (o, alt, onClick) => h('div', {
-        className: 'shot' + (onClick ? ' shot-clickable' : ''),
-        onclick: onClick || null,
-        title: onClick ? 'Klik untuk lihat gambaran full' : ''
-      }, o.i && !o.pdf ? h('img', { src: imgSrc(o.i), alt }) : h('small', { textContent: o.pdf ? 'Dokumen PDF' : '<' + alt + ' />' }));
+  const eduSec = h('section', {id: 'pendidikan'},
+    h('span', {className: 'eyebrow', textContent: 'Education'}),
+    h('h2', {textContent: 'Pendidikan'}),
+    h('div', {className: 'timeline'}, ...D.edu.map((x, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        text('small', x, 'w'),
+        text('h3', x, 't'),
+        text('p', x, 'd'),
+        tools(act('Hapus', () => D.edu.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah pendidikan', () => D.edu.push({w: 'Tahun', t: 'Institusi', d: 'Keterangan.'})))
+  );
 
-      const link = (u, t) => /^(https:\/\/|\/_blob\/|mailto:|tel:|data:)/.test(u) && h('a', { className: 'btn', href: u, target: '_blank', rel: 'noopener', textContent: t });
-
-      const projects = D.projects.map((p, i) => card(p, 'turn',
-        shot(p, 'screenshot', !editing ? () => openProjectModal(p) : null),
+  const projSec = h('section', {id: 'proyek'},
+    h('span', {className: 'eyebrow', textContent: 'Selected Work'}),
+    h('h2', {textContent: 'Proyek'}),
+    h('p', {className: 'sec-sub', textContent: 'Klik kartu atau tombol Lihat Full untuk melihat pratinjau penuh proyek.'}),
+    h('div', {className: 'grid'}, ...D.projects.map((p, i) =>
+      rv(attachGlow(h('div', {className: 'card'},
+        h('div', {className: 'shot', onclick: () => openModal(p)},
+          p.i ? h('img', {src: p.i, alt: p.t}) : h('span', {className: 'shot-label', textContent: '<screenshot />'})
+        ),
         text('h3', p, 't'),
         text('p', p, 'd'),
-        !editing && h('div', { className: 'proj-actions' },
-          h('button', { type: 'button', className: 'btn main', textContent: 'Lihat Full', onclick: () => openProjectModal(p) }),
-          link(p.u, 'Buka proyek')
+        h('div', {className: 'proj-actions'},
+          h('button', {className: 'btn btn-primary btn-sm', textContent: 'Lihat Full', onclick: () => openModal(p)}),
+          p.u && !editing ? h('a', {className: 'btn btn-sm', href: p.u, target: '_blank', rel: 'noopener', textContent: 'Buka Link'}) : null
         ),
-        editing && h('input', { type: 'url', placeholder: 'https://link-proyek', value: p.u, onchange: e => { p.u = e.target.value.trim(); save(); } }),
-        tools(upload(p), act('Hapus', () => D.projects.splice(i, 1)))
+        editing ? h('input', {type: 'url', placeholder: 'https://link-proyek', value: p.u, onchange: e => { p.u = e.target.value.trim(); save(); }}) : null,
+        tools(act('Hapus', () => D.projects.splice(i, 1)))
+      )))
+    )),
+    tools(act('+ Tambah proyek', () => D.projects.push({t: 'Proyek baru', d: 'Deskripsi proyek.', i: '', u: ''})))
+  );
+
+  const contactItems = [
+    ['email', 'Email', 'mailto:', true],
+    ['phone', 'Telepon', 'tel:', true],
+    ['linkedin', 'LinkedIn', '', false],
+    ['github', 'GitHub', '', false]
+  ];
+  const contactSec = h('section', {id: 'kontak'},
+    h('span', {className: 'eyebrow', textContent: 'Contact'}),
+    h('h2', {textContent: 'Mari bekerja sama'}),
+    h('p', {className: 'sec-sub', textContent: 'Terbuka untuk peluang kerja, kolaborasi, dan pengembangan proyek Laravel.'}),
+    h('div', {className: 'grid'}, ...contactItems.map(([key, label, prefix, copyable]) => {
+      const [anim, svg] = CONTACT_ICONS[key];
+      const href = prefix + D[key];
+      const card = attachGlow(h('div', {className: 'card contact-card'},
+        h('div', {className: 'contact-icon ' + anim, innerHTML: svg}),
+        h('h3', {textContent: label}),
+        editing ? text('p', D, key, 'contact-val') : h('a', {className: 'contact-val', href, target: '_blank', rel: 'noopener', textContent: D[key], style: 'text-decoration:none'}),
+        copyable && !editing ? h('button', {className: 'copy-btn btn-sm', textContent: 'Salin', onclick: () => { navigator.clipboard?.writeText(D[key]); say(label + ' disalin!'); }}) : null
       ));
+      return rv(card);
+    }))
+  );
 
-      const certs = D.certs.filter(c => editing || c.i).map(c => card(c, 'pop',
-        shot(c, 'sertifikat'),
-        text('h3', c, 't'),
-        text('p', c, 'd'),
-        c.i && link(imgSrc(c.i), 'Buka dokumen'),
-        tools(upload(c, true), act('Hapus', () => D.certs.splice(D.certs.indexOf(c), 1)))
-      ));
+  const sections = [hero, aboutSec, expSec, skillSec, eduSec, projSec, contactSec];
+  app.replaceChildren(...sections);
 
-      const contacts = [
-        ['email', 'Email', 'mailto:', true],
-        ['phone', 'Telepon', 'tel:', true],
-        ['linkedin', 'LinkedIn', '', false],
-        ['github', 'GitHub', '', false]
-      ].map(([k, l, pre, canCopy]) => {
-        const [cAnim, cSvg] = contactIcons[k] || ['anim-float', ''];
-        const iconEl = h('div', { className: 'contact-icon ' + cAnim, ariaHidden: 'true', innerHTML: cSvg });
-        const copyEl = !editing && canCopy && D[k]
-          ? h('button', {
-              className: 'copy-btn',
-              type: 'button',
-              textContent: 'Salin ' + l,
-              onclick: e => { e.preventDefault(); e.stopPropagation(); copyText(D[k], l); }
-            })
-          : null;
-        const inner = [iconEl, h('h3', { textContent: l }), text('p', D, k), copyEl];
-        return fx(editing || !D[k]
-          ? h('div', { className: 'card', hidden: !editing }, ...inner)
-          : h('a', { className: 'card', href: /^(https:\/\/|mailto:|tel:)/.test(pre + D[k]) ? pre + D[k] : '#', target: '_blank', rel: 'noopener' }, ...inner),
-          'up'
-        );
-      });
+  const navItems = [
+    ['beranda', 'Beranda'],
+    ['tentang', 'Tentang'],
+    ['pengalaman', 'Pengalaman'],
+    ['skill', 'Skill'],
+    ['pendidikan', 'Pendidikan'],
+    ['proyek', 'Proyek'],
+    ['kontak', 'Kontak']
+  ];
+  $('nav').replaceChildren(
+    h('a', {className: 'nav-brand', href: '#beranda'}, h('span', {className: 'nav-dot'}), 'Hisyam'),
+    ...navItems.map(([id, label]) => h('a', {className: 'nav-link', href: '#' + id, textContent: label}))
+  );
+  onScroll();
+  $('edit-btn').textContent = editing ? 'Selesai Edit' : 'Edit Konten';
+}
 
-      const foot = sec('kontak', 'Mari bekerja sama',
-        h('p', { textContent: 'Terbuka untuk peluang kerja, kolaborasi, dan proyek Laravel.' }),
-        h('div', { className: 'grid' }, ...contacts),
-        h('p', { textContent: '© ' + new Date().getFullYear() + ' ' + D.name, style: 'margin-top:40px' })
-      );
-      foot.insertAdjacentHTML('afterbegin', '<svg class="wave" viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V22Q1050 55 900 22T600 22T300 22T0 22Z"/></svg>');
+function onScroll() {
+  const links = document.querySelectorAll('.nav-link');
+  let cur = 'beranda';
+  for (const s of app.children) {
+    if (s.getBoundingClientRect().top <= innerHeight * 0.38) cur = s.id;
+  }
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + cur));
+}
+addEventListener('scroll', onScroll, {passive: true});
+$('edit-btn').onclick = () => { editing = !editing; render(); };
 
-      const list = [
-        hero,
-        sec('tentang', 'Tentang saya', fx(text('p', D, 'about'), 'up')),
-        sec('pengalaman', 'Pengalaman', h('div', { className: 'line' }, ...D.exp.map(job('side'))), addJob(D.exp, 'Tambah pengalaman')),
-        sec('skill', 'Skill', h('div', { className: 'grid' }, ...skills), tools(act('Tambah grup', () => D.skills.push({ g: 'Grup baru', l: 'Skill 1, Skill 2' })))),
-        sec('pendidikan', 'Pendidikan', h('div', { className: 'line' }, ...D.edu.map(job('flip'))), addJob(D.edu, 'Tambah pendidikan')),
-        h('section', { id: 'proyek' }, h('div', { className: 'pin' }, h('h2', { textContent: 'Proyek' }), h('div', { className: 'rail' }, ...projects), tools(act('Tambah proyek', () => D.projects.push({ t: 'Proyek baru', d: 'Deskripsi.', i: '', u: '' }))))),
-        certs.length || editing ? sec('sertifikat', 'Sertifikat', h('div', { className: 'grid' }, ...certs), tools(act('Tambah sertifikat', () => D.certs.push({ t: 'Nama sertifikat', d: 'Penerbit, tahun', i: '', pdf: false })))) : null,
-        foot
-      ].filter(Boolean);
+render();
 
-      app.replaceChildren(...list);
-      updateWaveColor();
-
-      const brand = h('a', { href: '#beranda', className: 'nav-brand' },
-        h('span', { className: 'nav-brand-dot', ariaHidden: 'true' }),
-        D.name.split(' ')[0] + '.dev'
-      );
-      const linksWrap = h('div', { className: 'nav-links' },
-        ...list.map(x => h('a', { href: '#' + x.id, className: 'nav-link', textContent: x.id[0].toUpperCase() + x.id.slice(1) }))
-      );
-      const themeBtn = h('button', {
-        id: 'theme-btn',
-        type: 'button',
-        textContent: isDark() ? '☀ Terang' : '☾ Gelap',
-        ariaLabel: 'Ganti tema terang atau gelap',
-        onclick: toggleTheme
-      });
-      $('nav').replaceChildren(brand, linksWrap, themeBtn);
-
-      layout();
-      btn.hidden = !canEdit;
-      btn.textContent = editing ? 'Selesai mengedit' : 'Edit isi';
-    }
-
-    document.addEventListener('click', e => {
-      const a = e.target.closest('a[href^="#"]');
-      const t = a && a.hash && $(a.hash.slice(1));
-      if (t) {
-        e.preventDefault();
-        scrollTo({ top: startOf(t), behavior: still ? 'auto' : 'smooth' });
+function draw(t) {
+  const c = $('bg');
+  if (c) {
+    const g = c.getContext('2d');
+    const W = c.width = c.clientWidth;
+    const H = c.height = c.clientHeight;
+    g.clearRect(0, 0, W, H);
+    const cols = ['#8b5cf6', '#38bdf8', '#10b981'];
+    for (let i = 0; i < 6; i++) {
+      const a = t / 3200 + i, b = t / 4100 + i * 2, z = 1 + (i % 3) * .45;
+      const x = ((i * .31 + .1) % .9) * W, y = ((i * .47 + .15) % .85) * H, p = [];
+      for (let v = 0; v < 8; v++) {
+        let X = v & 1 ? 1 : -1, Y = v & 2 ? 1 : -1, Z = v & 4 ? 1 : -1;
+        let u = X * Math.cos(a) - Z * Math.sin(a), w = X * Math.sin(a) + Z * Math.cos(a);
+        let q = Y * Math.cos(b) - w * Math.sin(b), r = Y * Math.sin(b) + w * Math.cos(b);
+        let k = 28 / z * 4 / (4 + r);
+        p.push([x + u * k, y + q * k]);
       }
-    });
-
-    btn.onclick = () => {
-      document.activeElement.blur();
-      editing = !editing;
-      render();
-    };
-
-    render();
-
-    function draw(t) {
-      const c = $('bg');
-      if (c) {
-        const g = c.getContext('2d');
-        const W = c.width = c.clientWidth;
-        const H = c.height = c.clientHeight;
-        const cs = getComputedStyle(document.documentElement);
-        const col = ['--r', '--y', '--m'].map(v => cs.getPropertyValue(v));
-        for (let i = 0; i < 9; i++) {
-          const a = t / 2600 + i;
-          const b = t / 3400 + i * 2;
-          const z = 1 + (i % 3) * .5;
-          const x = (i * .37 % 1) * W;
-          const y = (i * .61 % 1) * H;
-          const p = [];
-          for (let v = 0; v < 8; v++) {
-            let X = v & 1 ? 1 : -1, Y = v & 2 ? 1 : -1, Z = v & 4 ? 1 : -1;
-            let u = X * Math.cos(a) - Z * Math.sin(a), w = X * Math.sin(a) + Z * Math.cos(a);
-            let q = Y * Math.cos(b) - w * Math.sin(b), r = Y * Math.sin(b) + w * Math.cos(b);
-            let k = 34 / z * 4 / (4 + r);
-            p.push([x + u * k, y + q * k]);
-          }
-          g.strokeStyle = col[i % 3];
-          g.beginPath();
-          for (let v = 0; v < 8; v++) {
-            for (const d of [1, 2, 4]) {
-              if (!(v & d)) {
-                g.moveTo(...p[v]);
-                g.lineTo(...p[v | d]);
-              }
-            }
-          }
-          g.stroke();
-        }
-      }
-      if (!still) requestAnimationFrame(draw);
+      g.strokeStyle = cols[i % 3];
+      g.lineWidth = 1;
+      g.beginPath();
+      for (let v = 0; v < 8; v++) for (const d of [1, 2, 4]) if (!(v & d)) { g.moveTo(...p[v]); g.lineTo(...p[v | d]); }
+      g.stroke();
     }
-    requestAnimationFrame(draw);
-
-    (async () => {
-      if (!window.claude) return;
-      const [db, a] = await Promise.all([claude.use('db'), claude.use('assets')]);
-      if (!db) return;
-      assets = a;
-      ref = db.doc('site/main');
-      ref.onSnapshot(s => {
-        if (!s.metadata?.fromCache) {
-          ready = true;
-          canEdit = !!assets;
-        }
-        if (!editing) {
-          if (s.exists) D = JSON.parse(JSON.stringify({ ...BASE, ...s.data() }));
-          render();
-        }
-      }, () => say('Data tidak bisa dimuat'));
-    })();
-  </script>
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
 </body>
 </html>
